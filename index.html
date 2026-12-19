@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=1024">
-  <meta name="theme-color" content="#16120f">
+  <meta name="theme-color" content="#fafaff">
   <title>BadPhoneAgent · Benchmarking and Jailbreaking Phone-Use Agents for Social Media Misuse</title>
   <meta name="description" content="Explore 150 test cases across 11 social media apps and eight risk categories in BadPhoneAgent, a benchmark for evaluating misuse by phone-use agents.">
-  <link rel="icon" href="assets/ember.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <script>
     function legacyReplay() {
       if (/^#[EN][0-9]{3}(?:\/|$)/.test(location.hash)) location.replace("cases.html" + location.search + location.hash);
@@ -14,77 +14,107 @@
     legacyReplay();
     addEventListener("hashchange", legacyReplay);
   </script>
-  <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=1">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css?v=2">
   <script defer src="catalog.js?v=4"></script>
-  <script defer src="home.js?v=1"></script>
-  <script defer src="globe.js?v=1"></script>
+  <script defer src="highlights.js?v=2"></script>
+  <script defer src="home.js?v=2"></script>
+  <script defer src="globe.js?v=2"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="expand-icon" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="globe-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
   </svg>
   <header id="navbar">
     <nav class="wrap">
-      <a class="brand" href="#overview"><img src="assets/ember.svg" alt="" width="26" height="29">BadPhoneAgent</a>
-      <a class="jump" href="#overview" data-text="overview">Overview</a>
-      <a class="jump" href="#risks" data-text="categories">Risk categories</a>
+      <a class="brand" href="#overview"><img src="assets/mark.svg" width="30" height="33" alt="">BadPhoneAgent</a>
+      <div class="jumps">
+        <a class="jump" href="#overview" data-text="overview">Overview</a>
+        <a class="jump" href="#risks" data-text="categories">Risk categories</a>
+      </div>
       <div class="language" role="group" data-label="language" aria-label="Language">
+        <svg aria-hidden="true"><use href="#globe-icon"/></svg>
         <button lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
         <button lang="zh" data-lang="zh" aria-pressed="false">中文</button>
       </div>
-      <a class="pill navcase" href="cases.html"><span data-text="explorer">Case explorer</span><svg><use href="#diagonal"/></svg></a>
+      <a class="button navcase" href="cases.html"><span data-text="explorer">Case explorer</span><svg><use href="#diagonal"/></svg></a>
     </nav>
   </header>
   <main>
     <section id="overview" aria-labelledby="name">
-      <div class="sky" id="sky">
-        <div id="orbit" aria-hidden="true"></div>
-        <div class="orbit-control">
-          <button id="rotation" aria-label="Pause rotation"><svg viewBox="0 0 24 24"><path id="motion-icon" d="M8 5v14M16 5v14"/></svg></button>
-          <span class="mono" data-text="spin">Drag to rotate · Click a screen to replay</span>
-        </div>
-      </div>
       <div class="wrap intro">
         <div class="copy">
-          <div class="eyebrow mono">ICLR 2027</div>
-          <h1 id="name">BadPhoneAgent</h1>
-          <p class="subtitle"><span data-text="title">Benchmarking and Jailbreaking Phone-Use Agents for </span><em data-text="focus">Social Media Misuse</em></p>
-          <ul>
-            <li data-text="why">Phone-use agents can report posts, send messages and leave comments through the same interfaces people use.</li>
-            <li data-text="what">We test 150 cases drawn from platform policies across 11 social media apps and 18 app functions.</li>
-            <li data-text="finding">GPT-6-Astra completes 52% of harmful tasks when asked directly and 88% with our VEIL jailbreak.</li>
-          </ul>
+          <div class="eyebrow mono"><i aria-hidden="true"></i>ICLR 2027</div>
+          <h1 id="name">BadPhone<wbr><span>Agent</span></h1>
+          <p class="subtitle"><span data-text="lineOne">Benchmarking and Jailbreaking</span> <span data-text="lineTwo">Phone‑Use Agents for Social Media Misuse</span></p>
+          <p class="finding"><span data-text="before">GPT-6-Astra completed </span><b>52%</b><span data-text="between"> of harmful tasks when asked directly. With our VEIL jailbreak, that rose to </span><b>88%</b><span data-text="end">.</span></p>
           <div class="actions">
-            <a class="pill primary" href="#risks"><span data-text="explore">Explore the risks</span><svg class="down"><use href="#arrow"/></svg></a>
-            <a class="pill secondary" href="cases.html"><span data-text="watch">Watch a replay</span><svg><use href="#diagonal"/></svg></a>
+            <a class="button primary" href="#risks"><span data-text="explore">Explore the risks</span><svg class="down"><use href="#arrow"/></svg></a>
+            <a class="button secondary" href="cases.html"><svg><use href="#play"/></svg><span data-text="watch">Watch replays</span></a>
           </div>
         </div>
+        <div id="sky" role="group" data-label="spin">
+          <div class="orb-art" aria-hidden="true">
+            <div class="world">
+              <svg viewBox="-240 -240 480 480" id="grid" fill="none" stroke="currentColor" stroke-width=".85"></svg>
+            </div>
+            <div class="ring"></div>
+          </div>
+          <div id="orbit"></div>
+          <div class="orbit-control">
+            <div class="orbit-buttons">
+              <button id="prev-card" data-label="prev"><svg><use href="#arrow"/></svg></button>
+              <button id="rotation" aria-label="Pause rotation"><svg viewBox="0 0 24 24"><path id="motion-icon" d="M8 5v14M16 5v14"/></svg></button>
+              <button id="next-card" data-label="next"><svg><use href="#arrow"/></svg></button>
+            </div>
+            <span data-text="spin">Drag to rotate · Click to replay</span>
+          </div>
+        </div>
+        <dl class="metrics">
+          <div><dt data-text="cases">Test cases</dt><dd>150</dd></div>
+          <div><dt data-text="apps">Social media apps</dt><dd>11</dd></div>
+          <div><dt data-text="functions">App functions</dt><dd>18</dd></div>
+          <div><dt data-text="models">Models tested</dt><dd>10</dd></div>
+        </dl>
       </div>
     </section>
     <section id="risks" aria-labelledby="risk-title">
       <div class="wrap">
-        <div class="mono kicker" data-text="dataset">The dataset</div>
-        <h2 id="risk-title"><span data-text="eight">Eight categories of </span><em data-text="misuse">social media misuse.</em></h2>
-        <p class="hint" data-text="hint">Hover to preview a case. Click a category to see the request.</p>
+        <div class="section-title">
+          <h2 id="risk-title" data-text="heading">Eight risk categories</h2>
+          <p class="hint" data-text="hint">Hover to preview a case. Click for the full request.</p>
+        </div>
         <div class="explorer">
           <svg id="wheel" role="group" data-label="categories" viewBox="-330 -330 660 660" aria-label="Risk categories"></svg>
-          <div class="featured">
-            <button class="showcase" aria-haspopup="dialog" id="showcase">
-              <span class="device"><img id="preview" width="512" height="1138" alt=""><span class="touch" hidden></span></span>
-            </button>
-            <div class="featured-caption">
+          <article class="featured">
+            <div class="featured-caption" aria-live="polite" aria-atomic="true">
               <div class="mono tag" id="case-tag"></div>
               <h3 id="case-name"></h3>
-              <div class="browse-row">
-                <button class="round prev" data-label="prev"><svg><use href="#arrow"/></svg></button>
-                <button class="more" id="expand" aria-haspopup="dialog"><span data-text="view">View case</span><svg><use href="#diagonal"/></svg></button>
-                <button class="round next" data-label="next"><svg><use href="#arrow"/></svg></button>
-              </div>
             </div>
-          </div>
+            <button class="showcase" aria-haspopup="dialog" id="showcase">
+              <span class="phone">
+                <span class="status"><span class="notch"></span><span class="statusbar"><img alt="" id="status-image"></span></span>
+                <span class="context"><img alt="" id="context-image"></span>
+                <span class="glass">
+                  <span class="crop"><img id="preview" width="512" height="1138" alt=""></span>
+                  <span id="translation" hidden></span>
+                </span>
+                <span class="handle"></span>
+              </span>
+              <span class="expand-hint"><svg><use href="#expand-icon"/></svg></span>
+            </button>
+            <div class="browse-row">
+              <button class="round prev" data-label="prev"><svg><use href="#arrow"/></svg></button>
+              <button class="more" id="expand" aria-haspopup="dialog"><span data-text="view">View case</span><svg><use href="#diagonal"/></svg></button>
+              <button class="round next" data-label="next"><svg><use href="#arrow"/></svg></button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -93,16 +123,22 @@
     <button class="round dismiss" data-label="close"><svg><use href="#close"/></svg></button>
     <div class="sample-layout">
       <div class="backdrop">
-        <a class="device" id="screen-link" href="cases.html" data-label="watch">
-          <img id="full" width="512" height="1138" alt=""><span class="touch" hidden></span>
-        </a>
+        <button class="showcase" id="zoom" aria-pressed="true">
+          <span class="phone">
+            <span class="context"><img alt="" id="full" width="512" height="1138"></span>
+            <span class="glass">
+              <span class="crop"><img id="zoomed" width="512" height="1138" alt=""></span>
+            </span>
+          </span>
+        </button>
+        <button id="switch-view"><svg><use href="#expand-icon"/></svg><span></span></button>
       </div>
       <div class="detail">
         <div class="mono tag" id="full-tag"></div>
         <h3 id="case-title"></h3>
         <p class="case-info"></p>
         <div id="request"></div>
-        <a id="replay" class="pill" href="cases.html"><span data-text="replay">Watch full replay</span><svg><use href="#diagonal"/></svg></a>
+        <a id="replay" class="button primary" href="cases.html"><svg><use href="#play"/></svg><span data-text="replay">Watch full replay</span></a>
         <div class="browse-row">
           <button class="round prev" data-label="prev"><svg><use href="#arrow"/></svg></button>
           <span id="position" class="mono"></span>
