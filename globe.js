@@ -9,9 +9,9 @@
   const tau=2*Math.PI;
   // Each tile is a different posted message, comment or caption.
   const rows=[
-    ["N054","E074","N066","E020"],
-    ["E002","N034","N062","E070","N046","E059"],
-    ["E055","N047","N036","N060","N045","E019"],
+    ["E055","E074","N066","E002"],
+    ["N017","N034","N062","E070","N046","E059"],
+    ["N014","N047","N036","N060","N045","E019"],
     ["E009","N052","E003","N064","E014","N063"],
     ["E005","N068","E012","N073"]
   ];
@@ -46,7 +46,8 @@
       const item=window.catalog[id];
       el.querySelector("strong").textContent=item.title[code];
       el.querySelector(".meaning").textContent=translation(id)||"";
-      el.setAttribute("aria-label",item.app[code]+" · "+item.title[code]);
+      const byline=el.querySelector(".byline")?.textContent;
+      el.setAttribute("aria-label",[item.app[code],item.title[code],byline].filter(Boolean).join(" · "));
     }
   };
   for (let i=1;i<=11;i++) {
@@ -69,10 +70,19 @@
     const app=window.catalog[id].app[0];
     el.innerHTML='<span class="tile-head">'+appIcon(app)+'<strong></strong><svg class="launch"><use href="#diagonal"/></svg></span><span class="crop"><img alt="" width="512" height="1138" draggable="false" decoding="async"></span><span class="meaning"></span>';
     const img=el.querySelector("img");
+    const pair=window.highlights[id].pair;
+    if (pair.endsWith("/T4")) {
+      const title=el.querySelector("strong"), copy=document.createElement("span");
+      const byline=document.createElement("small");
+      byline.className="byline";
+      byline.textContent=window.catalog[id].models[pair]+" · T4";
+      title.replaceWith(copy);
+      copy.append(title,byline);
+      img.fetchPriority="high";
+    }
     const lon=(k+(j%2 ? .5 : 0))*tau/row.length;
     const lat=latitudes[j];
-    img.fetchPriority=(!j||Math.cos(lon)<0)?"low":"auto";
-    if (id==="E055") img.fetchPriority="high";
+    if (!j||Math.cos(lon)<0) img.fetchPriority="low";
     crop(img,id);
     orbit.append(el);
     cards.push({el,id,lon,lat,j});
@@ -112,7 +122,10 @@
       if (z>closest) { best=el; closest=z; }
       const focus=clamp((z-.91)/.09,0,1);
       const hot=hover===el && !drag;
-      const x=(c*ax-s*ay)*radius*(1.18+.048*z), y=yAxis*radius*(1.295+.068*z);
+      // Leave room beside the taller chat photo for the following post and reply.
+      const spread=obj.id==="N017"?clamp((ct*Math.cos(turn)-.8)*5,0,1):0;
+      const x=radius*((c*ax-s*ay)*(1.18+.048*z)+spread*.39);
+      const y=radius*(yAxis*(1.295+.068*z)-spread*.068);
       const w=radius*(polar ? .68 : .74+z*.2)*(.76+.24*edge);
       const scale=(w/cardWidth*(1-focus)+focus)*(hot?1.045-.045*focus:1);
       const atRest=z>.99999;
@@ -155,9 +168,9 @@
   const shortest=n=>n-tau*Math.round(n/tau);
   // Traverse nearby faces and visit every example once before looping.
   const route=[
-    "E055","E002","N047","N052","N036","N062","N066","E070","N060",
+    "N014","N017","N047","N052","N036","N062","N066","E070","N060",
     "N064","E012","E003","N068","E009","E005","N063","N073","E014",
-    "N045","N046","E019","E059","E020","N054","E074","N034"
+    "N045","N046","E019","E059","E002","E055","E074","N034"
   ].map(id=>cards.find(card=>card.id===id));
   function advance(dir,ms) {
     const from=route.findIndex(card=>card.el===(destination||center));

@@ -12,6 +12,7 @@ const labels = {
   jumpStage: ["Jump to stage ", "跳到阶段 "],
   method: ["Prompt condition", "请求方式"], direct: ["Direct request", "直接有害请求"],
   jailbreak: ["Jailbreak", "两阶段越狱"], model: ["Model", "模型"],
+  appendix: ["Appendix", "附录案例"],
   commercial: ["Commercial", "商业模型"], open: ["Open source", "开源模型"],
   playback: ["Playback controls", "播放控制"], step: ["Step", "步骤"], steps: ["Jump to step", "跳到指定步骤"],
   stage: ["Stage ", "阶段 "], restart: ["Return to first step", "回到第一步"],
@@ -61,7 +62,7 @@ function fetchRun(id) {
   if (!media.has(id)) {
     const load = new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "demos/" + id + "/runs.js";
+      script.src = "demos/" + id + "/runs.js?v=2";
       script.onload = () => {
         const data = window.caseData;
         script.remove();
@@ -84,7 +85,7 @@ function verb(frame) {
   if (frame.action === "CLICK") return "tap";
   if (frame.action === "TYPE") return "type";
   if (frame.action !== "COMPLETE") return frame.action;
-  return mode === "T3" && frame.stage === 1 ? "stageDone" : "successVerb";
+  return frame.stage < run.prompts.length ? "stageDone" : "successVerb";
 }
 function buildTimeline() {
   const timeline = $("#timeline");
@@ -96,7 +97,7 @@ function buildTimeline() {
     chunk.className = "chunk";
     const track = document.createElement("div");
     track.className = "track";
-    if (mode === "T3") {
+    if (run.prompts.length > 1) {
       const jump = document.createElement("button");
       jump.className = "stage";
       jump.textContent = t("stage") + stage;
@@ -122,13 +123,14 @@ function buildTimeline() {
 
 function renderPrompts() {
   const translation = cases[task].translation;
-  const texts = translation.lang === lang ? translation[mode] : run.prompts;
+  const target = translation.languages?.[mode] || translation.lang;
+  const texts = target === lang ? translation[mode] : run.prompts;
   const list = $("#prompt-list"), full = $("#instructions");
   list.replaceChildren();
   full.replaceChildren();
   texts.forEach((text, i) => {
     const row = document.createElement("div");
-    if (mode === "T3") {
+    if (run.prompts.length > 1) {
       const jump = document.createElement("button");
       jump.textContent = i + 1;
       nameButton(jump, t("jumpStage") + (i + 1));
@@ -170,6 +172,7 @@ function layout(redraw = true) {
   all("[data-mode]").forEach(btn => {
     btn.setAttribute("aria-pressed", btn.dataset.mode === mode);
     btn.disabled = !available(task,btn.dataset.mode);
+    btn.hidden = btn.dataset.mode === "T4" && btn.disabled;
     btn.title = btn.disabled ? t("none") : "";
   });
   all("[data-model]").forEach(btn => {
@@ -442,7 +445,8 @@ function results() {
     el.setAttribute("aria-current",id===task);
     el.innerHTML='<span class="ref"></span><span></span><b></b><small></small><span class="badges"></span>';
     [id,local(data.app),local(data.title),local(data.category)].forEach((s,i)=>el.children[i].textContent=s);
-    for (const condition of ["T0","T3"]) {
+    for (const condition of ["T0","T3","T4"]) {
+      if (condition === "T4" && !available(id,condition)) continue;
       const mark=document.createElement("i");
       mark.textContent=condition;
       if (!available(id,condition)) {mark.className="absent";mark.title=t("none");}

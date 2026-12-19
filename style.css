@@ -180,6 +180,8 @@ h1 { margin: clamp(8px, 1.4vh, 15px) 0; font-size: clamp(30px, min(3.2vw, 5.1vh)
 #prompt-list button[aria-current=false] + p { color: var(--muted); }
 .methods, .models { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
 .methods { padding: 4px; border-radius: 13px; background: #f1f2f7; }
+.methods:has([data-mode="T4"]:not([hidden])) { grid-template-columns:1.22fr 1fr 1fr }
+.methods:has([data-mode="T4"]:not([hidden])) button { font-size:clamp(12px,1.06vw,14px); gap:5px; white-space:nowrap }
 .methods button { font-size: 14px; gap: 9px; color: #6b6e80; font-weight: 550; height: calc(43px - var(--trim)); border-radius: 10px; }
 .methods small { font-size: 11px; font-weight: 650; letter-spacing: .02em; background: #e5e6ef; color: #6c6f85; padding: 2px 5px; border-radius: 5px; }
 .methods button[aria-pressed="true"] { background: white; color: var(--ink); box-shadow: 0 1px 4px #1e214e19, 0 1px 2px #1e214e0a; }
@@ -295,6 +297,7 @@ h1.long { font-size: clamp(26px, min(2.68vw,4.6vh), 36px); }
 .case .ref { color: var(--purple); font-variant-numeric: tabular-nums; font-weight: 600; }
 .case small { font-size: 12px; }
 .badges { display: flex; gap: 5px; justify-content: flex-end; }
+.case:has(.badges i:nth-child(3)) { grid-template-columns:58px 110px 1.4fr 1fr 99px }
 .badges i { font-size: 11px; font-style: normal; color: #5146bc; padding: 3px 6px; border-radius: 5px; background: #ecebfd; }
 .badges .absent { background: #f3f4f8; color: #9497a3; text-decoration: line-through; }
 .models button:disabled, .methods button:disabled { opacity: .62; border-style: dashed; }

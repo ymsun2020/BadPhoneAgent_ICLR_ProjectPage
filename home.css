@@ -111,12 +111,16 @@ h1:hover span::after { transform:rotate(-17deg) translateY(-3px) }
 #sky.dragging,#sky.dragging .tile { cursor:grabbing }
 .tile { display:block; position:absolute; top:var(--center); left:50%; width:var(--card); font-size:calc(var(--card)*.05); border-radius:1.05em; padding:.45em; color:var(--ink); background:#fff; box-shadow:0 1px 0 #aaa1f6,0 12px 32px #16026033,0 2px 7px #24124526; touch-action:pan-y; backface-visibility:hidden; transform-origin:center; outline:1px solid #44339e0a }
 .tile[hidden] { display:none }
+.tile[data-id="N014"] { width:calc(var(--card)*.74); font-size:calc(var(--card)*.039) }
 .tile-head { display:flex; align-items:center; gap:.6em; padding:.32em .48em .72em; white-space:nowrap }
 .tile-head strong { font-size:.97em; letter-spacing:-.035em; font-weight:680; overflow:hidden; text-overflow:ellipsis }
+.tile-head .byline { display:block; margin-top:.17em; font-size:.71em; letter-spacing:.005em; font-weight:540; color:#66657b }
+.tile:not(.front) .byline { display:none }
 .tile-head .app-icon { width:1.55em; height:1.55em; stroke:none; flex-shrink:0 }
 .tile-head .launch { width:.98em; height:.98em; color:#747389; margin-left:auto }
 .meaning { display:none; font-size:max(.77em,14px); line-height:1.39; font-weight:520; padding:.6em .55em .2em; text-wrap:balance }
 .tile.front .meaning:not(:empty) { display:block }
+.tile[data-id="N017"] .meaning,#showcase .glass #translation { white-space:pre-line }
 .tile .crop { border-radius:.72em; outline:1px solid #13112b0f; outline-offset:-1px }
 .tile:not(.front):hover { box-shadow:0 0 0 3px #ffdd7a,0 12px 33px #1c0a6545 }
 .tile.front { box-shadow:0 23px 42px -15px #1f12508c,0 3px 8px #422f8721 }
@@ -198,6 +202,7 @@ dialog::backdrop { background:#080720b8; backdrop-filter:blur(8px) }
 #zoom { width:100% }
 #zoom .phone { width:clamp(172px,29.9vh,281px); aspect-ratio:512 / 1138; border-radius:13% / 5.9%; box-shadow:0 0 0 6px #11111f,0 0 0 7px #9494a0,0 0 0 9px #2f2f43,0 15px 30px -10px #17152b65 }
 #zoom .glass { width:min(39vw,412px); box-shadow:0 0 0 3px white,0 0 0 5px var(--tone),0 12px 38px #28264f42 }
+.showcase.portrait .glass,#zoom.portrait .glass { width:clamp(280px,25vw,369px) }
 #zoom[aria-pressed=false] .glass,#zoom[aria-pressed=false] .phone::after { display:none }
 #switch-view { display:flex; align-items:center; gap:7px; font-size:14px; font-weight:610; min-height:30px }
 #switch-view:hover { text-decoration:underline; text-underline-offset:4px }
