@@ -317,3 +317,67 @@ h1.long { font-size: clamp(26px, min(2.68vw,4.6vh), 36px); }
 .tick::after { max-width: 220px; }
 a.brand { color: inherit; text-decoration: none; }
 a.brand:hover { color: var(--purple); }
+
+/* A replay opened from the homepage should fit the same device viewport. */
+@media (max-width:959px) {
+  body { min-width:0 }
+  .wrap { width:94% }
+  .descriptor { display:none }
+  .nav { height:auto; min-height:60px; padding-block:7px; gap:6px }
+  .brand { font-size:18px; gap:6px }
+  .brand img { width:26px; height:30px; margin:0 }
+  #language { margin-left:6px }
+  nav { gap:10px }
+  nav button { font-size:13px; gap:5px }
+  main { grid-template-columns:minmax(0,43%) minmax(0,1fr); gap:4% }
+  .models button { padding:10px; min-width:0 }
+  .models strong { font-size:13px; overflow-wrap:anywhere }
+  .models .icon { right:7px; top:8px }
+  .methods button { font-size:13px; gap:4px; line-height:1.23 }
+  .methods:has([data-mode="T4"]:not([hidden])) button { flex-direction:column; gap:2px; height:auto; min-height:46px; white-space:normal }
+  .eyebrow { flex-wrap:wrap; gap:6px; font-size:12px }
+  .transport { gap:10px }
+  #library { padding:20px 16px 12px }
+  .case,.case:has(.badges i:nth-child(3)) { grid-template-columns:53px 1fr auto; padding:12px 6px; gap:5px 9px }
+  .case b { grid-column:1/-1; order:4; font-size:14px }
+  .case small { grid-column:1/-1; order:5 }
+  .filters { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width:720px) {
+  .nav { flex-wrap:wrap; justify-content:space-between }
+  nav { order:3; width:100%; justify-content:space-between; min-height:38px }
+  .pager { border-left:0; padding:0; gap:0 }
+  #application { min-width:0; padding-inline:2px; gap:4px }
+  .pager svg { flex:none }
+  nav button { padding-inline:4px }
+  .panel,main { --gap:16px; --trim:6px }
+  body:not(.zoomed) main { display:flex; flex-direction:column; align-items:stretch; gap:16px; padding:12px 0 30px; max-width:520px }
+  .panel { display:contents }
+  body:not(.zoomed) .canvas { height:clamp(355px,51svh,580px); min-height:0; border-radius:18px }
+  body:not(.zoomed) .phone { width:calc((clamp(355px,51svh,580px) - 45px) * 512 / 1138 + 14px); --case:7px }
+  body:not(.zoomed) #zoom { bottom:10px; right:10px }
+  .cross { scale:.76 }
+  .playback { order:1; padding:0; border:0 }
+  .playback .line { font-size:14px; min-height:2.9em; margin-top:5px }
+  .timeline { margin:6px 0 3px }
+  .actionbar { gap:8px }
+  #verb { font-size:18px }
+  .symbol { width:30px; height:30px }
+  .intro { order:2; border-top:1px solid var(--line); padding-top:15px }
+  .selection { order:3 }
+  .intro,.selection,.playback { margin-inline:4px }
+  h1,h1.long { font-size:25px }
+  .models .role { font-size:11px }
+  #details { padding:24px 16px 16px }
+  #close,.dismiss { top:10px; right:8px }
+  .detail-heading { flex-wrap:wrap; gap:8px; padding-right:26px }
+  .detail-heading h2 { font-size:18px }
+  .filters input,.filters select { font-size:14px; padding:10px 6px }
+}
+@media (max-width:375px) {
+  #all small { display:none }
+  .methods button { font-size:12px }
+  .models button { padding:10px 7px }
+  .models { gap:6px }
+  .models .icon { height:14px; width:14px }
+}

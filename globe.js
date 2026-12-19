@@ -82,7 +82,7 @@
     }
     const lon=(k+(j%2 ? .5 : 0))*tau/row.length;
     const lat=latitudes[j];
-    if (id===openingCase) img.fetchPriority="high";
+    if (id===openingCase) { img.fetchPriority="high"; img.decoding="sync"; }
     else if (!j||Math.cos(lon)<0) img.fetchPriority="low";
     crop(img,id);
     orbit.append(el);

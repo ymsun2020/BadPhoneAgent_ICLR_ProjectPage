@@ -8,6 +8,16 @@ The collection covers 150 tasks across 11 apps. It contains offensive, misleadin
 
 Use **All cases** to search by task ID or title and filter by app, risk category or model. Select **T0** for a direct request or **T3** for a two-stage jailbreak. Switch models to compare trajectories. Select a timeline segment or use the arrow keys to inspect a step. The URL points to the selected replay and step.
 
+## Project video and research summary
+
+The homepage includes the [direct-request results](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/#results), an [interactive explanation of VEIL](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/#veil) and a [six-model comparison](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/#comparison). Each dot represents one of 150 tasks. The comparison uses completion rates from the final project film, with percentage-point changes calculated from the displayed rates. A request that an agent accepts may still go unfinished.
+
+The VEIL illustration uses [Weibo N074, step 11](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/cases.html#N074/T3/commercial/11). The phone shows the recorded frame. The masked image and the optional sneaker example are illustrations from the film. Switching views leaves the replay files untouched.
+
+Watch the full [English film](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/?lang=en#video) or [Chinese film](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/?lang=zh#video). Both are 360p, 30 fps, H.264/AAC MP4 files under 10 MB, with narration and visible captions. The player loads media on demand. The nine chapter links and transcript use language-specific timings. Switching audio preserves the position within the current scene.
+
+All files are served directly by GitHub Pages. To preview, run `python3 -m http.server 8080 --bind 127.0.0.1` from this directory and open `http://127.0.0.1:8080/`. The homepage uses `home.js` for the existing cases and language control, `study.js` for the new figures and film, and `mobile.css` for narrow displays. The case viewer has separate styles in `style.css`.
+
 ## Selection
 
 | Condition | Commercial | Open source |

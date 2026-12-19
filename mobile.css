@@ -1,0 +1,277 @@
+/* Keep the globe and the complete case explorer accessible on smaller screens. */
+@media(max-width:1180px) {
+  .wrap { width:92% }
+  nav { gap:18px }
+  .jumps { margin-left:12px; gap:22px }
+  .baseline { gap:5% }
+  .compare-layout { gap:4% }
+  .rates :is(th,td) { padding-inline-start:14px }
+  .cinema { gap:3% }
+  .veil-layout { gap:4% }
+  .refusals { grid-template-columns:20% 1fr }
+  .file-info { font-size:13px }
+}
+@media(max-width:1020px) {
+  :root { --nav:62px }
+  nav { gap:14px; font-size:13px }
+  .jumps { margin-left:6px; gap:17px }
+  .navcase { padding-inline:12px; font-size:13px; gap:5px }
+  .language { gap:7px }
+  .language svg { display:none }
+  .brand { font-size:18px; gap:6px }
+  .brand img { width:26px; height:29px }
+  .language button { font-size:13px }
+  .intro { min-height:clamp(645px,90svh,830px) }
+  #sky { margin:0 -3% 0 -4% }
+  .subtitle { font-size:clamp(17px,2.14vw,21px); line-height:1.4 }
+  .finding { width:95% }
+  h1 { font-size:8.5vw }
+  .actions { gap:9px }
+  .actions .button { padding-inline:15px; font-size:14px; gap:7px }
+  .metrics div+div::after { margin-right:1vw }
+  .orbit-control { gap:9px; font-size:12px }
+  #risks { min-height:auto; padding:45px 0 50px }
+  .section-title { gap:12px }
+  .hint { max-width:42% }
+  .explorer { grid-template-columns:54% 46%; margin-top:25px }
+  .wheel-title { font-size:17px }
+  .wheel-count { font-size:14px }
+  .glass { width:min(36vw,350px) }
+  .detail { padding:58px 26px 25px }
+  .sample-layout { grid-template-columns:47% 53% }
+  .tag { font-size:11px }
+  .study { padding-block:56px }
+  .study h2 { font-size:36px }
+  .dot-plot p strong { font-size:35px }
+  .dot-plot p { gap:6px }
+  .dot-map { gap:3px }
+  .dot-plots { column-gap:6% }
+  .dot-plots figcaption { font-size:13px; column-gap:12px; margin-top:18px }
+  .veil-layout { grid-template-columns:34% 1fr; gap:3% }
+  .experiment { padding-inline:12px }
+  .diagram { grid-template-columns:25% 1fr 36% }
+  .diagram strong { font-size:12px }
+  .station span,.model-icon { width:38px; height:38px }
+  .station b { font-size:11px; max-width:65px }
+  .compare-layout { grid-template-columns:1fr; gap:30px 0 }
+  .highlights { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px }
+  .highlights strong { display:inline-block; margin:0 .1em 0 0; vertical-align:baseline }
+  .highlights p+p { margin:0; padding:0 0 0 32px; border-top:0; border-left:1px solid var(--line) }
+  .rates :is(th,td) { padding:14px 0 14px 20px }
+  #video .section-title { margin-bottom:28px }
+  .cinema { grid-template-columns:62% 1fr }
+  #chapters button { font-size:14px; min-height:39px; padding-block:5px; gap:12px }
+  .file-info { margin-top:12px; gap:3px 12px }
+  .file-info a { min-height:32px }
+  #file-size { font-size:12px }
+}
+@media(max-width:860px) {
+  :root { --nav:96px }
+  nav { flex-wrap:wrap; align-content:space-between; column-gap:15px; row-gap:0; padding-top:5px }
+  .brand { min-height:42px }
+  .jumps { order:4; flex-basis:100%; height:42px; justify-content:space-between; margin:0; font-size:14px; gap:0 }
+  .language button { min-height:40px; font-size:14px }
+  .navcase { min-height:36px }
+  .language svg { display:block }
+  .actions .button { padding-inline:12px; font-size:13px }
+  .actions .runtime { font-size:11px }
+  .metrics div { gap:6px }
+  .metrics dd { font-size:27px }
+  .metrics dt { font-size:12px }
+  .tag { letter-spacing:0 }
+  .explorer { grid-template-columns:55% 45% }
+  #translation:not([hidden]) { font-size:14px; padding:10px 14px }
+  .dot-plot p { flex-direction:column; align-items:flex-start }
+  .dot-plot h3 { font-size:17px }
+  .dot-map { margin-block:15px }
+  .veil-layout { grid-template-columns:1fr; gap:24px; margin-top:22px }
+  .experiment { padding-inline:22px }
+  .station b { font-size:13px }
+  .station span,.model-icon { width:46px; height:46px }
+  .diagram strong { font-size:14px }
+  .cinema { grid-template-columns:1fr; gap:24px }
+  #chapters { grid-template-columns:1fr 1fr; grid-template-rows:none; gap:0 26px }
+  #chapters li { border-top:1px solid #ffffff20 }
+  #chapters button { min-height:46px }
+}
+@media(max-width:740px) {
+  .wrap { width:90% }
+  .intro { display:flex; flex-direction:column; min-height:0; gap:0 }
+  .copy { width:100%; padding:34px 0 12px }
+  .eyebrow { font-size:12px }
+  h1 { font-size:clamp(58px,15.7vw,88px); margin-block:16px 20px }
+  .subtitle { font-size:clamp(17px,3.9vw,23px); line-height:1.3 }
+  .finding { width:100%; max-width:none; margin-top:12px }
+  .actions { margin-top:20px }
+  .actions .button { font-size:14px; min-height:45px; padding-inline:16px }
+  #sky { margin:0 -4vw; height:clamp(364px,98vw,480px); --center:44% }
+  .orbit-control { font-size:13px; bottom:3%; gap:11px }
+  .orbit-buttons button { width:37px; height:37px }
+  .metrics { width:100%; display:grid; grid-template-columns:1fr 1fr; gap:18px 12px; padding-block:24px 32px }
+  .metrics div { flex-direction:row-reverse; justify-content:flex-end; gap:9px; align-items:center }
+  .metrics div+div::after { display:none }
+  .metrics dt { font-size:13px; line-height:1.25 }
+  .metrics dd { font-size:28px }
+  .section-title { display:grid; gap:12px }
+  h2,.study h2,#video h2 { font-size:clamp(29px,6.75vw,38px); line-height:1.14 }
+  .hint { text-align:left; max-width:none; font-size:14px }
+  #risks { padding:41px 0 34px }
+  .explorer { display:flex; flex-direction:column; gap:28px; margin-top:18px }
+  #wheel { width:min(97vw,504px) }
+  .wheel-title { font-size:18.2px; letter-spacing:-.04em }
+  .wheel-count { font-size:15px; font-weight:560 }
+  .hub-label { font-size:18px }
+  .sub-label { font-size:15px }
+  .featured { padding:0; width:100% }
+  .featured .showcase { margin-block:25px }
+  .featured .phone { width:clamp(176px,44vw,208px) }
+  .glass { width:min(84vw,398px) }
+  .showcase.portrait .glass { width:min(74vw,300px) }
+  .round { width:44px; height:44px }
+  .browse-row { gap:24px }
+  .more { min-height:44px }
+  .sample-layout { display:block }
+  .backdrop { gap:14px; padding:35px 0 12px }
+  dialog { max-height:90svh; width:93vw; max-width:510px; border-radius:20px }
+  .dismiss { top:10px; right:10px; background:white; border-color:#9998ae }
+  dialog .dismiss:hover { background:white }
+  #zoom .phone { width:clamp(132px,19svh,201px) }
+  #zoom .glass,#zoom.portrait .glass { width:min(76vw,382px) }
+  #zoom.portrait .glass { width:min(61vw,246px) }
+  .detail { padding:20px 22px }
+  .detail h3 { font-size:24px; margin:7px 0 }
+  #request { margin:18px 0 }
+  #request p { font-size:15px }
+  .detail .browse-row { margin-top:20px; padding-top:14px }
+  .study { padding-block:44px }
+  .study .eyebrow { letter-spacing:.075em }
+  .study .eyebrow { margin-bottom:16px; font-size:12px }
+  .study:lang(zh) h2 { line-height:1.28 }
+  .prose p,.refusals div p,.defense { font-size:16px }
+  .prose h2+p,.prose p+p { margin-top:15px }
+  .text-link { margin-top:10px; font-size:15px }
+  .baseline { grid-template-columns:minmax(0,1fr); gap:28px }
+  .dot-plot p strong { font-size:clamp(34px,8.3vw,44px) }
+  .dot-plot p .mono { font-size:14px }
+  .dot-plot h3 { font-size:clamp(16px,3.75vw,20px) }
+  .dot-plots figcaption { font-size:13px; margin-top:16px }
+  .refusals { display:block; margin-top:28px; padding-top:25px }
+  .refusals>p { flex-direction:row; align-items:baseline; gap:16px; font-size:14px }
+  .refusals strong { font-size:40px }
+  .refusals h3 { font-size:22px; line-height:1.3; margin-top:18px }
+  .experiment { padding:17px 13px; border-radius:18px }
+  .diagram { margin:25px auto 16px }
+  .device-screen { width:90%; box-shadow:0 0 0 3px #151424,0 0 0 4px #908ba4,0 0 0 5px #39354a,0 10px 24px -3px #15114240 }
+  .diagram strong { font-size:12px; line-height:1.28 }
+  .station span,.model-icon { width:35px; height:35px }
+  .station b { font-size:11px }
+  .defense { padding-left:15px; margin-top:25px }
+  .compare-layout { gap:25px; margin-top:26px }
+  .highlights { gap:19px }
+  .highlights strong { font-size:36px; display:block }
+  .highlights b { font-size:13px }
+  .highlights p { font-size:15px; line-height:1.55 }
+  .highlights p+p { padding-left:19px; margin-top:0 }
+  .rates :is(th,td) { padding:13px 0 13px 12px }
+  .rates table { font-size:13px }
+  .rates .key { gap:4px }
+  .rates .key::before,.plot i::before,.plot i::after { width:9px; height:9px }
+  #chart-note { font-size:13px }
+  #video .section-title { gap:20px; margin-bottom:22px }
+  #video { padding-bottom:26px }
+  .player { border-radius:11px }
+  #play-film svg { padding:4.5% }
+  .file-info { font-size:14px }
+  .file-info a { min-height:37px }
+  #transcript { margin-top:26px }
+  #transcript-body>div { gap:16px }
+  #transcript-body p { font-size:15px }
+  footer .mono { display:none }
+  footer .wrap { padding-bottom:22px; gap:6px }
+}
+@media(max-width:580px) {
+  .language svg { display:none }
+  #navbar nav { width:93%; column-gap:10px }
+  .jumps { font-size:12px }
+  .brand { font-size:17px; gap:4px }
+  .navcase { font-size:12px; padding-inline:9px; gap:4px }
+  .language { gap:5px }
+  .language button { font-size:13px }
+  .diagram { grid-template-columns:34% 1fr 47%; align-items:center }
+  .route { margin:0 4px 36px 9px; gap:12px }
+    .route .station,.received .model-icon { display:none }
+  .experiment[data-view=original] .route .station:first-child,
+  .experiment[data-view=veil] .route .station.edit { display:grid; translate:-4px 0 }
+  .station b { font-size:10px; width:50px }
+  .station span { width:clamp(25px,7vw,32px); height:clamp(25px,7vw,32px) }
+  .route::after { width:7px; height:7px; top:calc(50% - 3.5px) }
+  .gloss { font-size:clamp(10px,2.6vw,13px); bottom:4% }
+  .jumps { font-size:12px }
+  .device { gap:11px }
+  .received { gap:6px }
+  .experiment figcaption { font-size:14px; min-height:0 }
+  .excerpt { border-radius:8px }
+  .segmented button { min-height:38px }
+  .view-switch button { font-size:13px; padding-inline:10px }
+  #swap:not([hidden]) { font-size:13px; gap:4px }
+  .experiment-controls { gap:4px }
+  .highlights { display:flex; flex-direction:column; gap:0 }
+  .highlights p { display:grid; grid-template-columns:106px 1fr; grid-template-rows:min-content 1fr; gap:4px 16px }
+  .highlights b { grid-row:2; line-height:1.25; font-size:12px }
+  .highlights span { grid-column:2; grid-row:1/3; margin:0 }
+  .highlights p+p { padding:16px 0 0; border-left:0; border-top:1px solid var(--line); margin-top:16px }
+  .highlights strong { font-size:32px }
+  .rates :is(th,td) { padding-left:7px }
+  .axis { display:none }
+  .rates table,.rates thead,.rates tbody { display:block }
+  .rates tr { display:grid; grid-template-columns:minmax(0,1fr) 20% 18% 18%; align-items:center }
+  .rates tr :is(th,td) { padding:12px 0; white-space:normal; line-height:1.3 }
+  .rates tbody .plot { display:block; grid-row:2; grid-column:1 / -1; width:auto; padding:0 2px 12px }
+  .plot div { height:3px }
+  .plot div::before { display:none }
+  #chapters { grid-template-columns:1fr; gap:0 }
+}
+@media(max-width:430px) {
+  .actions .button { font-size:13px; padding-inline:10px; gap:6px }
+  .actions { gap:8px }
+  .actions .runtime { display:none }
+  .navcase svg { display:none }
+  .navcase { font-size:12px; padding-inline:8px }
+  .brand { font-size:16px }
+  .brand img { width:23px; height:26px }
+  .dot-map { gap:2.5px }
+  .view-switch button { font-size:12px; padding-inline:7px }
+  #swap:not([hidden]) { font-size:12px; letter-spacing:-.02em }
+  .experiment:lang(en) #swap { line-height:1.3; text-align:left }
+  .dot-plots figcaption { font-size:12px; gap:6px 12px }
+  .dot-plots figcaption span:first-child { flex-basis:100%; text-align:center }
+  .key { gap:5px }
+  .key::before { width:8px; height:8px }
+  .rates table { font-size:13px }
+  .rates thead th { font-size:12px }
+  .diagram strong { font-size:11px }
+}
+@media(max-width:366px) {
+  .brand { font-size:15px }
+  #swap svg { display:none }
+  .view-switch button { padding-inline:5px }
+  .jumps { font-size:11px }
+  .language { gap:4px }
+  #navbar nav { column-gap:7px; width:94% }
+  .navcase { font-size:11px; padding-inline:6px }
+  .actions .button { font-size:12px; padding-inline:8px }
+  .orbit-control { font-size:11px; gap:5px }
+  .metrics dd { font-size:24px }
+  .metrics dt { font-size:12px }
+  .dot-plot h3 { font-size:15px }
+  .rates table { font-size:12px; white-space:normal }
+  .rates th:first-child { max-width:110px }
+  .rates td { white-space:nowrap }
+  .highlights p { grid-template-columns:98px 1fr; gap:4px 10px }
+  .highlights strong { font-size:30px }
+}
+@media(max-height:500px) and (max-width:860px) {
+  :root { --nav:46px }
+  nav { padding:0; flex-wrap:nowrap }
+  .jumps { display:none }
+}

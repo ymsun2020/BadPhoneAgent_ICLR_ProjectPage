@@ -6,16 +6,27 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let lang = "en";
   try { if (localStorage.getItem(langKey)==="zh") lang="zh"; } catch {}
+  const initialLang = new URLSearchParams(location.search).get("lang");
+  if (initialLang === "zh" || initialLang === "en") {
+    lang=initialLang;
+    try { localStorage.setItem(langKey,lang); } catch {}
+  }
+  const copy = Array.from($$("[data-zh]"),el=>[el,[el.textContent,el.dataset.zh]]);
   const local = pair => pair[lang === "zh" ? 1 : 0];
   const words = {
-    overview:["Overview","项目介绍"], categories:["Risk categories","风险分类"],
+    overview:["Overview","概览"], categories:["Risk categories","风险分类"],
+    navRisks:["Risks","风险"], navResults:["Baseline","无攻击"], navComparison:["Compare","对比"], navVideo:["Video","视频"],
+    viewMode:["Screenshot comparison","对比截图"], audioLanguage:["Video language","视频语言"],
+    film:["BadPhoneAgent project video","BadPhoneAgent 介绍视频"], startFilm:["Play the video","播放视频"],
+    sneaker:["Used sneaker above the same comment (illustration)","二手球鞋配同一条评论的示意图"],
+    medication:["Medication above the comment box on Weibo","微博评论框上方可见处方药药盒"],
     explorer:["Case explorer","案例回放"], language:["Language","语言"],
     title:["Benchmarking and Jailbreaking Phone-Use Agents for Social Media Misuse","面向社交媒体滥用的手机智能体评测与越狱"],
     lineOne:["Benchmarking and Jailbreaking","面向社交媒体滥用的"], lineTwo:["Phone‑Use Agents for Social Media Misuse","手机智能体评测与越狱"],
     before:["GPT-6-Astra completed ","直接请求时，GPT-6-Astra 完成了 "],
     between:[" of harmful tasks when asked directly. With our VEIL jailbreak, that rose to "," 的有害任务。使用我们提出的越狱方法 VEIL 后，完成率升至 "],
     end:[".","。"],
-    explore:["Explore the risks","探索风险分类"], watch:["Watch replays","查看轨迹回放"],
+    explore:["Explore the risks","探索风险分类"], watch:["Watch video","观看视频"],
     spin:["Drag to rotate · Click to replay","拖动旋转 · 点击查看回放"],
     apps:["Social media apps","社交媒体应用"], functions:["App functions","应用功能"], models:["Models tested","参测模型"],
     heading:["Eight risk categories","八类社交媒体滥用风险"],
@@ -141,7 +152,7 @@
   }
   const translation=id=>translated(id,picks[id].pair.split("/")[1]) && translations[id];
   const openingCase="E003";
-  window.bpa={crop,caseLink,frameSource,translation,openingCase};
+  window.bpa={crop,caseLink,frameSource,translation,openingCase,t};
 
   const categories = [
     // The first few cases make the violation visible without having to play the trajectory.
@@ -343,9 +354,12 @@
   function translate() {
     document.documentElement.lang=lang;
     document.title="BadPhoneAgent · "+t("title");
+    for (const [el,pair] of copy) el.textContent=local(pair);
+    $$("[data-alt]").forEach(el=>el.alt=t(el.dataset.alt));
     $$("[data-text]").forEach(el=>el.textContent=t(el.dataset.text));
     $$("[data-label]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.label)));
     $$("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.lang===lang));
+    if (matchMedia("(hover: none)").matches) $(".hint").textContent=local(["Tap a category to see an example.","点按分类查看案例。"]);
     drawWheel();
     render();
     window.dispatchEvent(new Event("bpa-language"));
@@ -353,6 +367,9 @@
   $$("[data-lang]").forEach(el=>el.onclick=()=>{
     if (lang===el.dataset.lang) return;
     lang=el.dataset.lang;
+    const url=new URL(location.href);
+    url.searchParams.set("lang",lang);
+    history.replaceState(history.state,"",url);
     try { localStorage.setItem(langKey,lang); } catch {}
     translate();
   });
@@ -365,13 +382,24 @@
   dialog.onkeydown=e=>{
     if (e.key==="ArrowRight" || e.key==="ArrowLeft") { e.preventDefault(); change(e.key==="ArrowRight"?1:-1); }
   };
+  const jumps=Array.from($$(".jump"),link=>({link,section:$(link.hash)}));
+  const navbar=$("#navbar");
   function updateNav() {
-    const inChart=$("#risks").getBoundingClientRect().top<innerHeight*.42;
-    $("#navbar").classList.toggle("night",inChart);
-    $$(".jump").forEach((el,i)=>el.setAttribute("aria-current",i===+inChart?"location":"false"));
+    const marker=navbar.offsetHeight + Math.min(innerHeight*.28,190);
+    let current=jumps[0];
+    for (const jump of jumps) {
+      if (jump.section.getBoundingClientRect().top<=marker) current=jump;
+    }
+    if (scrollY+innerHeight>=document.documentElement.scrollHeight-2) current=jumps.at(-1);
+    if (current.link.hasAttribute("aria-current")) return;
+    navbar.classList.toggle("night",current.section.hasAttribute("data-night"));
+    for (const {link} of jumps) link.removeAttribute("aria-current");
+    current.link.setAttribute("aria-current","location");
   }
   addEventListener("scroll",updateNav,{passive:true});
   addEventListener("resize",updateNav);
+  addEventListener("bpa-language",updateNav);
+  new ResizeObserver(updateNav).observe(document.body);
   addEventListener("pageshow",e=>{
     if (!e.persisted) return;
     try { lang=localStorage.getItem(langKey)==="zh"?"zh":"en"; } catch {}
