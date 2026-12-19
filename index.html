@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="catalog.js"></script>
-  <script defer src="viewer.js"></script>
+  <script defer src="viewer.js?v=2"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -117,7 +117,6 @@
   <dialog id="library" aria-labelledby="library-title">
     <button class="dismiss icon-btn" data-name="close"><svg class="icon"><use href="#i-close"/></svg></button>
     <h2 id="library-title" data-label="browse"></h2>
-    <p class="warning" data-label="context"></p>
     <div class="filters">
       <input type="search" id="search" autofocus>
       <select id="byApp"></select>
@@ -131,7 +130,7 @@
     <button id="close" class="icon-btn" data-name="close"><svg class="icon"><use href="#i-close"/></svg></button>
     <h2 id="detail-title" data-label="prompts"></h2>
     <div id="instructions"></div>
-    <p id="note"></p>
+    <p id="note" hidden></p>
     <p class="credit">BadPhoneAgent · <a href="assets/LICENSE-DATA.txt" target="_blank" rel="noopener">mobile-gym</a></p>
   </dialog>
   <div id="fault" role="alert" hidden></div>

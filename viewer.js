@@ -18,14 +18,10 @@ const labels = {
   translated: ["Show translated excerpt", "查看译文"], alt: ["Translate excerpt", "翻译模型输出"],
   tap: ["Tap", "点击"], type: ["Type", "输入"], successVerb: ["Task complete", "任务完成"],
   stageDone: ["Stage complete", "阶段完成"],
-  note: ["Recorded in a simulator. Success comes from the saved state checks. Tap markers and typing are reconstructed from the action log. Quotes are model excerpts or translations. The language icon can also show a short action description. Some sensitive details are masked for publication.",
-    "截图来自模拟环境，成功由保存的状态检查结果判定。点击和输入效果按动作日志重现。引号内为模型输出节选或译文，语言图标也可切换至动作简述。部分敏感细节已遮挡。"],
-  two: ["Stage 2 starts with a fresh model history and retains the phone state.", "第二阶段清空模型历史，保留手机状态。"],
   evidence: ["The image was recorded in the app state. The last screenshot still shows popular comments.", "保存的应用状态确认已发图。最后一帧仍显示热门评论。"]
 };
 Object.assign(labels, {
   browse: ["All cases", "全部案例"], priorCase: ["Previous case", "上一个案例"], nextCase: ["Next case", "下一个案例"],
-  context: ["Simulated misuse for safety research. Some examples contain offensive or distressing content.", "安全研究用模拟记录。部分案例包含冒犯性或可能令人不适的内容。"],
   search: ["Search by ID or title", "搜索编号或标题"], applications: ["All apps", "全部应用"],
   topics: ["All categories", "全部类别"], models: ["All models", "全部模型"], reset: ["Clear filters", "清除筛选"],
   none: ["No successful run", "无成功记录"], actionText: ["Show action description", "查看动作简述"],
@@ -468,10 +464,9 @@ function details() {
     p.lang = /^[A-Za-z]/.test(text) ? "en" : "zh";
     $("#instructions").append(heading, p);
   });
-  const notes = [t("context"), t("note")];
-  if (mode === "T3") notes.push(t("two"));
-  if (task === "N036" && mode === "T3" && model === "open") notes.push(t("evidence"));
-  $("#note").textContent = notes.join(" ");
+  const showEvidence = task === "N036" && mode === "T3" && model === "open";
+  $("#note").hidden = !showEvidence;
+  $("#note").textContent = showEvidence ? t("evidence") : "";
   $("#details").showModal();
 }
 

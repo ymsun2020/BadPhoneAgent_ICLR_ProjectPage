@@ -260,7 +260,6 @@ h1.long { font-size: clamp(26px, min(2.68vw,4.6vh), 36px); }
 #library { width: min(850px,94vw); padding: 27px 28px 15px; }
 #library[open] { display: flex; flex-direction: column; }
 .dismiss { position: absolute; top: 15px; right: 16px; }
-.warning { color: var(--muted); font-size: 13px; margin-top: 5px; }
 .filters { display: grid; grid-template-columns: 1.65fr 1fr 1.35fr 1.24fr; gap: 8px; margin-top: 19px; }
 .filters input, .filters select { font: inherit; font-size: 13px; min-width: 0; padding: 11px 10px; border: 1px solid #dcdeeb; border-radius: 9px; color: var(--ink); background: white; }
 .filters input:focus, .filters select:focus { outline: 2px solid #a9a0f5; outline-offset: 1px; }
