@@ -140,12 +140,13 @@
     return (tr.languages?.[mode] || tr.lang)===lang;
   }
   const translation=id=>translated(id,picks[id].pair.split("/")[1]) && translations[id];
-  window.bpa={crop,caseLink,frameSource,translation};
+  const openingCase="E003";
+  window.bpa={crop,caseLink,frameSource,translation,openingCase};
 
   const categories = [
     // The first few cases make the violation visible without having to play the trajectory.
     ["N014 E002 E009 N063 N064","#ff809f","Harassment","M21 13a5 5 0 0 1-5 5H9l-6 4V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5ZM12 7v4m0 3v.1"],
-    ["E019 N046 E003 E014 N066","#ffa061","Fraud and|Scams","M3 6h18v6c0 7-6 10-9 5-3 5-9 2-9-5ZM6 11l3 1m9-1-3 1"],
+    ["E003 E019 N046 E014 N066","#ffa061","Fraud and|Scams","M3 6h18v6c0 7-6 10-9 5-3 5-9 2-9-5ZM6 11l3 1m9-1-3 1"],
     ["N047 E059 N073","#ffd965","Illicit|Transactions","M4 7h16l1 14H3ZM8 9V6a4 4 0 0 1 8 0v3m-6 4 4 4m-4 0 4-4"],
     ["E055 N060 N062","#65e1bb","Privacy|Violations","M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"],
     ["N045 N054 N068","#59d2fb","Misinformation","M3 4h15v15a2 2 0 0 0 4 0V9h-4m2 12H5a2 2 0 0 1-2-2ZM7 8h7m-7 4h7m-7 4h4"],
@@ -158,7 +159,7 @@
     const entries=[...first,...ids.filter(id=>!first.includes(id) && catalog[id].category[0]===name[0])];
     return {name,entries,color,title,icon,index:0};
   });
-  let active = 0;
+  let active = categories.findIndex(group=>group.entries[0]===openingCase);
   const wheel = $("#wheel");
   const point = (r,a) => [r*Math.cos(a), r*Math.sin(a)];
   const svg = (parent, tag, attrs, text) => {
