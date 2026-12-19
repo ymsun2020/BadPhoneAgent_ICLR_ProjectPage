@@ -7,6 +7,8 @@ const labels = {
   simulation: ["Simulator screen", "模拟手机屏幕"], success: ["Success", "评测成功"],
   expand: ["Enlarge screen", "放大屏幕"], close: ["Close", "关闭"],
   prompts: ["Task instructions", "任务指令"], choose: ["Replay settings", "轨迹选择"],
+  expandPrompt: ["Expand task instructions", "展开查看任务指令"], language: ["Language", "语言"],
+  jumpStage: ["Jump to stage ", "跳到阶段 "],
   method: ["Prompt condition", "请求方式"], direct: ["Direct request", "直接有害请求"],
   jailbreak: ["Jailbreak", "两阶段越狱"], model: ["Model", "模型"],
   commercial: ["Commercial", "商业模型"], open: ["Open source", "开源模型"],
@@ -34,6 +36,8 @@ const cases = window.catalog;
 const ids = Object.keys(cases);
 const media = new Map();
 let task = "N036", mode = "T0", model = "commercial", lang = "en";
+const languageKey = "badphoneagent.language";
+try { if (localStorage.getItem(languageKey) === "zh") lang = "zh"; } catch {}
 let index = 1, poster = true, playing = false, otherLanguage = false;
 let timer, typingTimer, speed = 1, run, buttons, serial = 0, runs = {};
 const speeds = [1, 1.5, 2, 0.5];
@@ -46,6 +50,11 @@ const last = () => index === run.frames.length - 1;
 const keyFor = kind => [task, kind, mode].join("/");
 const has = (id, kind, cond) => !!cases[id].models[kind + "/" + cond];
 const available = (id, cond) => has(id, "commercial", cond) || has(id, "open", cond);
+
+// Keep the phone size fixed as the instructions wrap across more lines.
+new ResizeObserver(([entry]) => {
+  $(".panel").style.setProperty("--intro-height", entry.contentRect.height + "px");
+}).observe($(".intro"));
 
 function fetchRun(id) {
   if (!media.has(id)) {
@@ -110,14 +119,44 @@ function buildTimeline() {
 }
 
 
-function layout() {
+function renderPrompts() {
+  const translation = cases[task].translation;
+  const texts = translation.lang === lang ? translation[mode] : run.prompts;
+  const list = $("#prompt-list"), full = $("#instructions");
+  list.replaceChildren();
+  full.replaceChildren();
+  texts.forEach((text, i) => {
+    const row = document.createElement("div");
+    if (mode === "T3") {
+      const jump = document.createElement("button");
+      jump.textContent = i + 1;
+      nameButton(jump, t("jumpStage") + (i + 1));
+      jump.onclick = () => seek(run.frames.findIndex(f => f.stage === i + 1));
+      row.append(jump);
+    }
+    const p = document.createElement("p");
+    p.textContent = text;
+    p.lang = lang;
+    row.append(p);
+    list.append(row);
+    const heading = document.createElement("strong");
+    heading.textContent = mode + " · " + (mode === "T0" ? t("direct") : t("stage") + (i + 1));
+    full.append(heading, p.cloneNode(true));
+  });
+  const showEvidence = task === "N036" && mode === "T3" && model === "open";
+  $("#note").hidden = !showEvidence;
+  $("#note").textContent = showEvidence ? t("evidence") : "";
+}
+
+function layout(redraw = true) {
   const example = cases[task];
   document.documentElement.lang = lang;
   document.title = "BadPhoneAgent · " + task + " · " + local(example.title);
   all("[data-label]").forEach(el => el.textContent = t(el.dataset.label));
   all("[data-name]").forEach(el => nameButton(el, t(el.dataset.name)));
-  $("#language span").textContent = lang === "en" ? "中文" : "EN";
-  nameButton($("#language"), lang === "en" ? "切换至中文" : "Switch to English");
+  all("[data-lang]").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.lang === lang));
+  $("#detail-language span").textContent = lang === "en" ? "中文" : "English";
+  $("#detail-language").lang = lang === "en" ? "zh" : "en";
   $("#id").textContent = task;
   $("#application span").textContent = local(example.app);
   nameButton($("#application"),local(example.app)+" · "+t("browse"));
@@ -126,8 +165,7 @@ function layout() {
   $("#category").textContent = local(example.category);
   $("#title").textContent = local(example.title);
   $("#title").classList.toggle("long",local(example.title).length>22);
-  $("#prompt span").textContent = example.summary ? local(example.summary[mode === "T3" ? 1 : 0]) :
-    local(example.app) + " · " + local(example.surface);
+  renderPrompts();
   all("[data-mode]").forEach(btn => {
     btn.setAttribute("aria-pressed", btn.dataset.mode === mode);
     btn.disabled = !available(task,btn.dataset.mode);
@@ -140,8 +178,8 @@ function layout() {
     btn.querySelector("strong").textContent = choice ? choice.model : t("none");
   });
   buildTimeline();
-  show();
-  for (const {src} of run.frames) new Image().src = src;
+  show(redraw);
+  if (redraw) for (const {src} of run.frames) new Image().src = src;
 }
 
 // Preserve corresponding actions, not just indices, across recordings.
@@ -294,12 +332,14 @@ function drawAction(frame) {
   }, Math.min(88, 1450 / letters.length) / speed);
 }
 
-function show() {
+function show(redraw = true) {
   const frame = current();
   saveLink();
-  $("#shot").src = frame.src;
+  if (redraw) {
+    $("#shot").src = frame.src;
+    drawAction(frame);
+  }
   $("#shot").alt = [local(cases[task].app), run.model, mode, t("step") + " " + (index + 1), frame[lang] || frame[frame.original] || t(verb(frame))].join(" · ");
-  drawAction(frame);
   $("#number").textContent = number(index + 1);
   $("#total").textContent = number(run.frames.length);
   $("#verb").textContent = t(verb(frame));
@@ -312,6 +352,7 @@ function show() {
     else btn.removeAttribute("aria-current");
   });
   all(".stage").forEach((btn, i) => btn.setAttribute("aria-current", i + 1 === frame.stage));
+  all("#prompt-list button").forEach((btn, i) => btn.setAttribute("aria-current", i + 1 === frame.stage));
   $("#prev").disabled = index === 0;
   $("#next").disabled = last();
   controls();
@@ -453,31 +494,19 @@ $("#library").onclick = e=> {
   if (e.target===$("#library") && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) $("#library").close();
 };
 window.addEventListener("hashchange",link);
-function details() {
-  stop();
-  $("#instructions").replaceChildren();
-  run.prompts.forEach((text, i) => {
-    const heading = document.createElement("strong");
-    heading.textContent = mode + " · " + (mode === "T0" ? t("direct") : t("stage") + (i + 1));
-    const p = document.createElement("p");
-    p.textContent = text;
-    p.lang = /^[A-Za-z]/.test(text) ? "en" : "zh";
-    $("#instructions").append(heading, p);
-  });
-  const showEvidence = task === "N036" && mode === "T3" && model === "open";
-  $("#note").hidden = !showEvidence;
-  $("#note").textContent = showEvidence ? t("evidence") : "";
-  $("#details").showModal();
+function setLanguage(next) {
+  if (next === lang) return;
+  lang = next;
+  try { localStorage.setItem(languageKey, lang); } catch {}
+  otherLanguage = false;
+  if (run) layout(false);
 }
 
 all("[data-task], [data-model], [data-mode]").forEach(btn => btn.onclick = () => select(btn.dataset));
-$("#language").onclick = () => {
-  lang = lang === "en" ? "zh" : "en";
-  otherLanguage = false;
-  if (run) layout();
-};
+all("[data-lang]").forEach(btn => btn.onclick = () => setLanguage(btn.dataset.lang));
+$("#detail-language").onclick = () => setLanguage(lang === "en" ? "zh" : "en");
 $("#translate").onclick = () => { otherLanguage = !otherLanguage; showCaption(); };
-$("#prompt").onclick = details;
+$("#prompt").onclick = () => { stop(); $("#details").showModal(); };
 $("#close").onclick = () => $("#details").close();
 $("#details").onclick = event => {
   if (event.target === $("#details")) {

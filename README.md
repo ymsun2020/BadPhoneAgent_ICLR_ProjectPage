@@ -21,6 +21,8 @@ The viewer prioritizes GPT-6-Astra and Claude Fable 5 among commercial models an
 
 ## Presentation
 
+The instructions appear beside the phone. Select **EN** or **中文** to switch the interface and instructions. The viewer remembers the choice in your browser. In T3, both instructions are visible and the highlighted number follows the replay. Select a number to jump to the start of that stage.
+
 Screenshots come from the simulator. Tap, long-press, swipe and typing effects are reconstructed from the recorded actions. Quotes are short excerpts or translations of model outputs. The language control next to an excerpt may show a short action description without quotation marks. Sensitive details in some screenshots and text were masked for publication.
 
 The interface runs as a static site, loading one case at a time. It does not execute the displayed instructions or contact model endpoints.

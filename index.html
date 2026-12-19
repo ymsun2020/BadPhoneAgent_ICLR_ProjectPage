@@ -7,9 +7,9 @@
   <title>BadPhoneAgent · Trajectory viewer</title>
   <meta name="description" content="Benchmarking and Jailbreaking Phone-Use Agents for Social Media Misuse. Explore 150 simulated tasks and 524 successful trajectories from BadPhoneAgent.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="catalog.js"></script>
-  <script defer src="viewer.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="catalog.js?v=3"></script>
+  <script defer src="viewer.js?v=3"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -50,7 +50,10 @@
           <button id="later" data-name="nextCase"><svg class="icon" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
         </div>
       </nav>
-      <button id="language"><svg class="icon"><use href="#i-globe"/></svg><span></span></button>
+      <div id="language" role="group" data-name="language">
+        <button lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button lang="zh" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
     </div>
   </header>
   <main class="wrap" id="app">
@@ -71,7 +74,13 @@
           <span class="success"><svg class="icon"><use href="#i-success"/></svg><span data-label="success"></span></span>
         </div>
         <h1 id="title"></h1>
-        <button id="prompt" data-name="prompts"><span></span><svg class="icon"><use href="#i-info"/></svg></button>
+        <section class="instructions-inline" aria-labelledby="prompt-label">
+          <button id="prompt" aria-haspopup="dialog" data-name="expandPrompt">
+            <span id="prompt-label" data-label="prompts"></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+          </button>
+          <div id="prompt-list"></div>
+        </section>
       </section>
       <section class="selection" data-name="choose">
         <div class="methods" role="group" data-name="method">
@@ -128,7 +137,10 @@
   </dialog>
   <dialog id="details" aria-labelledby="detail-title">
     <button id="close" class="icon-btn" data-name="close"><svg class="icon"><use href="#i-close"/></svg></button>
-    <h2 id="detail-title" data-label="prompts"></h2>
+    <div class="detail-heading">
+      <h2 id="detail-title" data-label="prompts"></h2>
+      <button id="detail-language"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span></span></button>
+    </div>
     <div id="instructions"></div>
     <p id="note" hidden></p>
     <p class="credit">BadPhoneAgent · <a href="assets/LICENSE-DATA.txt" target="_blank" rel="noopener">mobile-gym</a></p>
