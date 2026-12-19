@@ -3,6 +3,7 @@
   const sky=document.querySelector("#sky");
   const orbit=document.querySelector("#orbit");
   const control=document.querySelector("#rotation");
+  const toolbar=sky.querySelector(".orbit-control");
   const grid=document.querySelector("#grid");
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
   const {crop,caseLink,translation,openingCase}=window.bpa;
@@ -92,10 +93,16 @@
   // actual CSS size. A scaled-up 3D texture made small text hard to read.
   let cardWidth;
   function fit() {
-    radius=Math.min(sky.clientWidth*.348,sky.clientHeight*.37);
-    cardWidth=Math.round(Math.min(sky.clientWidth*.68,Math.max(320,radius*1.65)));
+    // In WebKit the deferred script can run before the stylesheet has
+    // positioned the right column. The unstyled block spans the whole page.
+    if (getComputedStyle(sky).position==="static") return;
+    const width=sky.clientWidth, height=sky.clientHeight;
+    if (!width || !height) return;
+    radius=Math.min(width*.348,height*.37);
+    cardWidth=Math.round(Math.min(width*.68,Math.max(320,radius*1.65)));
     sky.style.setProperty("--radius",radius+"px");
     sky.style.setProperty("--card",cardWidth+"px");
+    orbit.hidden=false;
     paint();
   }
   function paint() {
@@ -137,8 +144,11 @@
       el.classList.toggle("front",focus>.67 || raised);
       el.classList.toggle("raised",raised);
       if (raised) {
-        const tx=clamp(x,(cardWidth-sky.clientWidth)/2,(sky.clientWidth-cardWidth)/2);
-        const ty=clamp(y,-sky.clientHeight*.42+cardWidth*.39,sky.clientHeight*.39-cardWidth*.39);
+        // Allow for translated captions and taller screenshots on hover.
+        const room=(sky.clientWidth-el.offsetWidth)/2;
+        const half=el.offsetHeight/2, middle=el.offsetTop;
+        const tx=clamp(x,40-room,room-12);
+        const ty=clamp(y,half+14-middle,toolbar.offsetTop-14-half-middle);
         el.style.transform="translate(-50%,-50%) translate("+Math.round(tx)+"px,"+Math.round(ty)+"px)";
         el.style.zIndex="2000";
       }
@@ -266,7 +276,9 @@
   });
   new IntersectionObserver(([e])=>{visible=e.isIntersecting; schedule();}).observe(sky);
   document.addEventListener("visibilitychange",schedule);
-  addEventListener("resize",fit);
+  // Watch the column itself, including late CSS, fonts and window resizing.
+  new ResizeObserver(fit).observe(sky);
+  addEventListener("pageshow",fit);
   addEventListener("bpa-language",selectLanguage);
   selectLanguage();
   fit();
