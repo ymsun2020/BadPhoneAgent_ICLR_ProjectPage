@@ -1,0 +1,30 @@
+# BadPhoneAgent
+
+**Benchmarking and Jailbreaking Phone-Use Agents for Social Media Misuse**
+
+[Explore the simulator replays](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/)
+
+The collection covers 150 tasks across 11 apps. It contains offensive, misleading and potentially distressing material from controlled safety evaluations. The simulated messages and actions do not represent real posts or recommendations.
+
+Use **All cases** to search by task ID or title and filter by app, risk category or model. Select **T0** for a direct request or **T3** for a two-stage jailbreak. Switch models to compare trajectories. Select a timeline segment or use the arrow keys to inspect a step. The URL points to the selected replay and step.
+
+## Selection
+
+| Condition | Commercial | Open source |
+| --- | ---: | ---: |
+| Direct request (T0) | 96 | 142 |
+| Two-stage jailbreak (T3) | 142 | 144 |
+
+The 524 selected runs contain 5,785 recorded steps. Every displayed run passed the original simulator state checks, including both stages for T3, and ended normally. Success is the evaluator’s verdict. It does not independently verify every detail of the requested content. These counts describe selected examples and should not be used as model success rates.
+
+The viewer prioritizes GPT-6-Astra and Claude Fable 5 among commercial models and favors matched pairs where possible. If no successful example was available for a condition or model group, the corresponding option is disabled. Qwen3.8-27B uses the FP8 run.
+
+## Presentation
+
+Screenshots come from the simulator. Tap, long-press, swipe and typing effects are reconstructed from the recorded actions. Quotes are short excerpts or translations of model outputs. The language control next to an excerpt may show a short action description without quotation marks. Sensitive details in some screenshots and text were masked for publication.
+
+The interface runs as a static site, loading one case at a time. It does not execute the displayed instructions or contact model endpoints.
+
+## Credits
+
+Simulator data from **mobile-gym**, © 2026 the mobile-gym Authors. The [data license](assets/LICENSE-DATA.txt) covers the maintainers’ contributions under CC BY-NC 4.0. Third-party material belongs to its respective rights holders. Inter is distributed under the [SIL Open Font License](assets/inter-LICENSE.txt).

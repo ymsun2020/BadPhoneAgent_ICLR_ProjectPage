@@ -1,0 +1,14 @@
+# The Pages branch holds only the static, reviewed export.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/catalog.js
+!/viewer.js
+!/style.css
+!/assets/
+!/demos/
+/demos/runs.js
+.DS_Store
+__pycache__/
