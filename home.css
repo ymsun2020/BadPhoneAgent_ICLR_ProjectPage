@@ -132,7 +132,7 @@ h1:hover span::after { transform:rotate(-17deg) translateY(-3px) }
 #orbit:has(.raised) .tile:not(.raised) { filter:brightness(.91) saturate(.75) }
 
 /* One tick per case. Sectors are sized by their share of the 150 tasks. */
-#risks { scroll-margin-top:var(--nav); --disc:clamp(484px,88svh - 96px,770px); display:grid; align-items:center; padding:clamp(17px,2.9vh,42px) 0 clamp(14px,2vh,26px); min-height:calc(100svh - var(--nav)); background:radial-gradient(ellipse at 14% 100%,#20204155,transparent 60%),var(--night); color:#fafaff }
+#risks { scroll-margin-top:var(--nav); --disc:clamp(484px,88svh - 96px,770px); display:grid; align-items:center; padding:clamp(17px,2.9vh,42px) 0 clamp(14px,2vh,26px); min-height:max(min(100svh - var(--nav),1020px,94vw),100svh - 1060px); background:radial-gradient(ellipse at 14% 100%,#20204155,transparent 60%),var(--night); color:#fafaff }
 .section-title { display:flex; align-items:baseline; justify-content:space-between; gap:20px }
 h2 { font-size:clamp(36px,min(4.2vw,6.1vh),60px); line-height:1.14; letter-spacing:-.059em; font-weight:680; text-wrap:balance }
 .hint { color:#babbd2; font-size:clamp(13px,1.09vw,16px); text-align:right }
