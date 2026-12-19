@@ -12,3 +12,7 @@
 /demos/runs.js
 .DS_Store
 __pycache__/
+!/cases.html
+!/home.css
+!/home.js
+!/globe.js

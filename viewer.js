@@ -3,6 +3,7 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
 const labels = {
+  home: ["Back to the project homepage", "返回项目主页"],
   viewer: ["Simulator replay", "模拟轨迹回放"], examples: ["Examples", "案例"], wechat: ["WeChat", "微信"],
   simulation: ["Simulator screen", "模拟手机屏幕"], success: ["Success", "评测成功"],
   expand: ["Enlarge screen", "放大屏幕"], close: ["Close", "关闭"],
@@ -494,6 +495,10 @@ $("#library").onclick = e=> {
   if (e.target===$("#library") && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) $("#library").close();
 };
 window.addEventListener("hashchange",link);
+window.addEventListener("pageshow",event => {
+  if (!event.persisted) return;
+  try { setLanguage(localStorage.getItem(languageKey) === "zh" ? "zh" : "en"); } catch {}
+});
 function setLanguage(next) {
   if (next === lang) return;
   lang = next;

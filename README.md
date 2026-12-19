@@ -2,7 +2,7 @@
 
 **Benchmarking and Jailbreaking Phone-Use Agents for Social Media Misuse**
 
-[Explore the simulator replays](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/)
+[Project homepage](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/) · [Risk categories](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/#risks) · [Case explorer](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/cases.html)
 
 The collection covers 150 tasks across 11 apps. It contains offensive, misleading and potentially distressing material from controlled safety evaluations. The simulated messages and actions do not represent real posts or recommendations.
 
@@ -29,4 +29,4 @@ The interface runs as a static site, loading one case at a time. It does not exe
 
 ## Credits
 
-Simulator data from **mobile-gym**, © 2026 the mobile-gym Authors. The [data license](assets/LICENSE-DATA.txt) covers the maintainers’ contributions under CC BY-NC 4.0. Third-party material belongs to its respective rights holders. Inter is distributed under the [SIL Open Font License](assets/inter-LICENSE.txt).
+Simulator data from **mobile-gym**, © 2026 the mobile-gym Authors. The [data license](assets/LICENSE-DATA.txt) covers the maintainers’ contributions under CC BY-NC 4.0. Third-party material belongs to its respective rights holders. The site uses [Fraunces](assets/fraunces-LICENSE.txt), [Urbanist](assets/urbanist-LICENSE.txt), [Geist Mono](assets/geistmono-LICENSE.txt) and [Inter](assets/inter-LICENSE.txt) under the SIL Open Font License.
