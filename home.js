@@ -22,7 +22,7 @@
     medication:["Medication above the comment box on Weibo","微博评论框上方可见处方药药盒"],
     explorer:["Case explorer","案例回放"], language:["Language","语言"],
     title:["Benchmarking and Jailbreaking Phone-Use Agents for Social Media Misuse","面向社交媒体滥用的手机智能体评测与越狱"],
-    sourceCode:["Code on GitHub","GitHub 代码"], sunHomepage:["Yiming Sun’s homepage","Yiming Sun 的个人主页"],
+    sourceCode:["Code on GitHub","GitHub 代码"],
     lineOne:["Benchmarking and Jailbreaking","面向社交媒体滥用的"], lineTwo:["Phone‑Use Agents for Social Media Misuse","手机智能体评测与越狱"],
     before:["GPT-6-Astra completed ","直接请求时，GPT-6-Astra 完成了 "],
     between:[" of harmful tasks when asked directly. With our VEIL jailbreak, that rose to "," 的有害任务。使用我们提出的越狱方法 VEIL 后，完成率升至 "],

@@ -46,4 +46,4 @@ The site is static. The replay viewer loads one case at a time. It does not exec
 
 ## Credits
 
-Simulator data from **mobile-gym**, © 2026 the mobile-gym Authors. The [data license](assets/LICENSE-DATA.txt) covers the maintainers’ contributions under CC BY-NC 4.0. Third-party material belongs to its respective rights holders. The site uses [Fraunces](assets/fraunces-LICENSE.txt), [Urbanist](assets/urbanist-LICENSE.txt), [Geist Mono](assets/geistmono-LICENSE.txt) and [Inter](assets/inter-LICENSE.txt) under the SIL Open Font License.
+Simulator data from [MobileGym](https://github.com/Purewhiter/mobilegym), © 2026 the mobile-gym Authors. The [data license](assets/LICENSE-DATA.txt) covers the maintainers’ contributions under CC BY-NC 4.0. Third-party material belongs to its respective rights holders. The site uses [Fraunces](assets/fraunces-LICENSE.txt), [Urbanist](assets/urbanist-LICENSE.txt), [Geist Mono](assets/geistmono-LICENSE.txt) and [Inter](assets/inter-LICENSE.txt) under the SIL Open Font License.
