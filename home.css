@@ -61,6 +61,10 @@ h1 span::after { content:""; position:absolute; height:.87em; width:1.04em; top:
 h1:hover span::after { transform:rotate(-17deg) translateY(-3px) }
 .subtitle { font-size:clamp(20px,min(2.03vw,3.15vh),30px); font-weight:570; line-height:1.24; letter-spacing:-.036em }
 .subtitle span { display:block }
+.paper-links { display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:14px; font-size:14px; font-weight:600; color:var(--purple) }
+.paper-links a { display:inline-flex; align-items:center; gap:4px; min-height:28px }
+.paper-links a:hover { text-decoration:underline; text-underline-offset:3px }
+.paper-links svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2 }
 .finding { max-width:31em; width:92%; font-size:clamp(15px,1.19vw,18px); color:var(--sub); line-height:1.55; letter-spacing:-.012em; margin-top:17px; text-wrap:pretty }
 .finding b { font-weight:735; color:var(--purple) }
 .actions { display:flex; gap:14px; margin-top:clamp(23px,3.8vh,42px) }
