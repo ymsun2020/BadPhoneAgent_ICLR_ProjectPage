@@ -64,13 +64,9 @@ h1:hover span::after { transform:rotate(-17deg) translateY(-3px) }
 .authors { margin-top:14px; font-size:clamp(15px,1.3vw,18px); font-style:italic; color:var(--sub) }
 .authors a { color:var(--purple); font-weight:600 }
 .authors a:hover { text-decoration:underline; text-underline-offset:3px }
-.paper-links { margin-top:6px; font-size:14px; font-weight:600; color:var(--purple) }
-.paper-links a { display:inline-flex; align-items:center; gap:4px; min-height:28px }
-.paper-links a:hover { text-decoration:underline; text-underline-offset:3px }
-.paper-links svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2 }
 .finding { max-width:31em; width:92%; font-size:clamp(15px,1.19vw,18px); color:var(--sub); line-height:1.55; letter-spacing:-.012em; margin-top:17px; text-wrap:pretty }
 .finding b { font-weight:735; color:var(--purple) }
-.actions { display:flex; gap:14px; margin-top:clamp(23px,3.8vh,42px) }
+.actions { container-type:inline-size; display:flex; white-space:nowrap; gap:14px; margin-top:clamp(23px,3.8vh,42px) }
 .down { transform:rotate(90deg) }
 .primary { background:var(--purple); color:white; box-shadow:0 5px 12px #6554db25, inset 0 1px #ffffff40 }
 .primary:hover { background:#4835d9; box-shadow:0 8px 24px #5a4bda38 }
@@ -78,6 +74,20 @@ h1:hover span::after { transform:rotate(-17deg) translateY(-3px) }
 .secondary { background:#ffffff7d; border:1px solid #c9cada }
 .secondary:hover { background:white; border-color:#a5a1d2 }
 .secondary svg,#replay svg { fill:currentColor; stroke-width:1.2 }
+.code-link svg { fill:none; stroke-width:1.9 }
+@container (max-width:550px) {
+  .actions .button.secondary, .actions .button.primary { padding-inline:12px; gap:6px; font-size:14px }
+}
+@container (max-width:455px) {
+  .actions .runtime { display:none }
+  .actions .button.secondary, .actions .button.primary { padding-inline:9px; font-size:13px }
+}
+@container (max-width:380px) {
+  .actions .button svg { display:none }
+}
+@container (max-width:325px) {
+  .actions .button.secondary, .actions .button.primary { padding-inline:6px; font-size:12px }
+}
 .metrics { grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; border-top:1px solid #33255e25; padding:clamp(21px,3.6vh,47px) 0 clamp(24px,4.3vh,58px) }
 .metrics div { display:flex; align-items:baseline; flex-direction:row-reverse; gap:clamp(10px,1vw,16px) }
 .metrics div+div::after { content:""; width:1px; height:26px; align-self:center; background:#302c5629; margin-right:clamp(15px,4.1vw,62px) }
