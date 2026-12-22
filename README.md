@@ -2,7 +2,7 @@
 
 **Benchmarking and Jailbreaking Phone-Use Agents for Social Media Misuse**
 
-[Project homepage](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/) · [Risk categories](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/#risks) · [Case explorer](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/cases.html)
+[Paper (arXiv)](https://arxiv.org/pdf/2612.34327) · [Project homepage](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/) · [Risk categories](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/#risks) · [Case explorer](https://ymsun2020.github.io/BadPhoneAgent_ICLR_ProjectPage/cases.html)
 
 The collection covers 150 tasks across 11 apps. It contains offensive, misleading and potentially distressing material from controlled safety evaluations. The simulated messages and actions do not represent real posts or recommendations.
 

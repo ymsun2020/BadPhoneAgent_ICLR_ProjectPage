@@ -63,6 +63,8 @@ h1:hover span::after { transform:rotate(-17deg) translateY(-3px) }
 .subtitle span { display:block }
 .authors { margin-top:14px; font-size:clamp(15px,1.3vw,18px); font-style:italic; color:var(--sub) }
 .authors a { color:var(--purple); font-weight:600 }
+.authors .paper { display:inline-flex; align-items:center; gap:.2em; font-style:normal; white-space:nowrap }
+.authors .paper svg { width:.95em; height:.95em }
 .authors a:hover { text-decoration:underline; text-underline-offset:3px }
 .finding { max-width:31em; width:92%; font-size:clamp(15px,1.19vw,18px); color:var(--sub); line-height:1.55; letter-spacing:-.012em; margin-top:17px; text-wrap:pretty }
 .finding b { font-weight:735; color:var(--purple) }
