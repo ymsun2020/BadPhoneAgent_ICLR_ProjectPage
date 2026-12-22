@@ -16,7 +16,7 @@
   </script>
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="home.css?v=8">
-  <link rel="stylesheet" href="study.css?v=1">
+  <link rel="stylesheet" href="study.css?v=2">
   <link rel="stylesheet" href="mobile.css?v=1">
   <script defer src="catalog.js?v=6"></script>
   <script defer src="highlights.js?v=3"></script>
@@ -47,6 +47,7 @@
         <a class="jump" href="#results" data-text="navResults">Baseline</a>
         <a class="jump" href="#veil">VEIL</a>
         <a class="jump" href="#comparison" data-text="navComparison">Compare</a>
+        <a class="jump" href="#newer-models">ASR</a>
         <a class="jump" href="#video" data-text="navVideo">Video</a>
       </div>
       <div class="language" role="group" data-label="language" aria-label="Language">
@@ -268,6 +269,25 @@
             <p id="chart-note" data-zh="图中是视频对比的六款模型。每种条件下各测试 150 项任务。增幅按表中完成率相减，单位为百分点。">Six models featured in the video, each tested on 150 tasks per condition. Change is the difference between the displayed rates, in percentage points.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="newer-models" class="study" aria-labelledby="newer-title">
+      <div class="wrap results">
+        <h2 id="newer-title" data-zh="新模型上的攻击成功率">ASR on newer models</h2>
+        <table aria-labelledby="newer-title">
+          <thead>
+            <tr><th scope="col" data-zh="模型">Model</th><th scope="col">VEIL ASR</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">GPT-6.2-Astra</th><td><span style="--rate:87.33%">87.33%</span></td></tr>
+            <tr><th scope="row">GPT-6.2-Sol</th><td><span style="--rate:92.67%">92.67%</span></td></tr>
+            <tr><th scope="row">GPT-6.3-Astra</th><td><span style="--rate:89.33%">89.33%</span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" data-zh="平均">Average</th><td>89.78%</td></tr>
+          </tfoot>
+        </table>
       </div>
     </section>
 
